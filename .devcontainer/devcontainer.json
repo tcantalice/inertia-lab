@@ -1,0 +1,42 @@
+{
+  "name": "Lab - Laravel + Inertia + VueJS",
+  "containerEnv": {
+    "APP_DEBUG": "true",
+    "APP_ENV": "development",
+    "CACHE_DRIVER": "file",
+    "SESSION_DRIVER": "file"
+  },
+  "build": {
+    "dockerfile": "./Dockerfile",
+    "context": "..",
+    "args": {
+      "uid": "1000",
+      "gid": "1000"
+    }
+  },
+  "workspaceMount": "type=bind,source=${localWorkspaceFolder},target=/workspace",
+  "workspaceFolder": "/workspace",
+  "appPort": "0.0.0.0:8000:8000",
+  "runArgs": [],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "mikestead.dotenv",
+        "EditorConfig.EditorConfig",
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "ms-azuretools.vscode-docker",
+        "redhat.vscode-yaml",
+        "ms-vscode.vscode-typescript-next",
+        "Vue.volar"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "php.validate.executablePath": "/usr/local/bin/php",
+        "intelephense.environment.phpVersion": "8.3"
+      }
+    }
+  },
+  "postCreateCommand": "composer install --no-interaction --prefer-dist || true && if [ -f package.json ]; then yarn install; fi && php artisan key:generate && php artisan storage:link"
+}
